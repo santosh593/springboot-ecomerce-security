@@ -1,0 +1,26 @@
+
+services:
+  mysql:
+    image: mysql
+    container_name: mysqldb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin@123
+    ports:
+      - 3600:3306
+    networks:
+      - spring-boot-network
+
+  spring-boot-main:
+    build: .
+    image: spring-boot-main
+    container_name: spring-boot-main
+    ports:
+      - 8080:8080
+    networks:
+      - spring-boot-network
+
+networks:
+  spring-boot-network:
+    driver: bridge
+
